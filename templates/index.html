@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Network Optimizer</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- vis.js library -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>City Network Optimizer</h1>
+            <p>Visualize Prim’s & Kruskal’s Algorithms in Real-Time</p>
+        </header>
+
+        <main>
+            <div class="left-panel">
+                <section class="card">
+                    <h2>Add Connection</h2>
+                    <form id="edge-form">
+                        <div class="input-group">
+                            <input type="text" id="city1" placeholder="e.g. A" required>
+                            <input type="text" id="city2" placeholder="e.g. B" required>
+                            <input type="number" id="cost" placeholder="5" min="0" step="any" required>
+                        </div>
+                        <div id="input-error" style="color: #dc3545; font-size: 0.85rem; margin-bottom: 10px; display: none;"></div>
+                        <button type="submit" class="btn primary">Add Edge</button>
+                    </form>
+                </section>
+                
+                <section class="card">
+                    <h2>Edges List (<span id="edge-count">0</span>)</h2>
+                    <div class="table-container">
+                        <table id="edges-table">
+                            <thead>
+                                <tr>
+                                    <th>City 1</th>
+                                    <th>City 2</th>
+                                    <th>Cost</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="edges-body">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="actions">
+                        <button id="clear-btn" class="btn secondary">Clear All</button>
+                        <button id="reset-btn" class="btn secondary">Reset Graph</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Algorithm Selection</h2>
+                    <div class="input-group">
+                        <select id="algorithm-select" style="width: 100%;">
+                            <option value="kruskal">Kruskal's Algorithm</option>
+                            <option value="prim">Prim's Algorithm</option>
+                        </select>
+                    </div>
+                    <div id="algo-info" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                        <strong>Time Complexity:</strong> <span id="algo-complexity">O(E log E)</span>
+                    </div>
+                    <div class="input-group" id="start-node-group" style="display: none;">
+                        <input type="text" id="start-node" style="width: 100%;" placeholder="Select Starting City (e.g. A)">
+                    </div>
+                    <button id="run-btn" class="btn success" style="width: 100%; margin-top: 5px;">Run Algorithm</button>
+                    <div id="step-indicator" class="step-indicator">
+                        Step 1: Processing...
+                    </div>
+                </section>
+
+            </div>
+            
+            <div class="center-panel">
+                <section class="card graph-card">
+                    <h2>Network Graph</h2>
+                    <div id="network-graph"></div>
+                    <div class="zoom-controls" style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                        <button id="zoom-out-btn" class="btn primary" style="width: auto;">Zoom Out (-)</button>
+                        <button id="zoom-in-btn" class="btn primary" style="width: auto;">Zoom In (+)</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-panel">
+                <section class="card" id="results-section" style="display: none;">
+                    <h2>Results</h2>
+                    <div class="result-stats">
+                        <p>Original Cost: <span id="original-cost" class="highlight">0</span></p>
+                        <p>MST Cost: <span id="total-cost" class="highlight-green">0</span></p>
+                        <p>Savings: <span id="savings" class="highlight-blue">0</span></p>
+                    </div>
+                    <div class="mst-edges">
+                        <h3>MST Edges:</h3>
+                        <ul id="mst-list"></ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
